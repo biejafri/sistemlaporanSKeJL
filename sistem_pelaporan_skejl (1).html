@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEM PELAPORAN SKeJL</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans untuk rupa moden, profesional & jelas di telefon -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons untuk ikon vektor yang kemas -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030e26;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Tema Gradien Utama berdasarkan gambar rujukan */
+        .neon-gradient-text {
+            background: linear-gradient(90deg, #ffb300, #ff1e9e, #7b2cff, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 6s linear infinite;
+        }
+
+        .neon-border-card {
+            position: relative;
+            background: rgba(6, 26, 64, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 10px 25px -5px rgba(2, 8, 23, 0.6);
+        }
+
+        .neon-border-card:hover, .neon-border-card:active {
+            transform: translateY(-3px) scale(1.01);
+            border-color: rgba(255, 30, 158, 0.55);
+            box-shadow: 0 14px 30px -8px rgba(123, 44, 255, 0.35), 0 0 15px rgba(255, 30, 158, 0.2);
+            background: rgba(10, 38, 92, 0.85);
+        }
+
+        /* Corak Garis Diagonal seperti dalam gambar */
+        .stripe-pattern {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(29, 102, 178, 0.25),
+                rgba(29, 102, 178, 0.25) 3px,
+                transparent 3px,
+                transparent 8px
+            );
+        }
+
+        /* Animasi halus untuk elemen latar belakang */
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative flex flex-col items-center justify-between selection:bg-pink-500 selection:text-white">
+
+    <!-- ==========================================
+         LATAR BELAKANG GEOMETRI (Inspirasi Gambar)
+         ========================================== -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <!-- Warna asas deep navy -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#020b1f] via-[#051a40] to-[#020919]"></div>
+
+        <!-- Bulatan Sepusat Atas Kiri (Magenta -> Ungu -> Oren) -->
+        <svg class="absolute -top-20 -left-16 w-72 h-72 sm:w-96 sm:h-96 opacity-90 drop-shadow-[0_15px_25px_rgba(0,0,0,0.8)] animate-float" viewBox="0 0 200 200">
+            <defs>
+                <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff1e9e" />
+                    <stop offset="50%" stop-color="#7b2cff" />
+                    <stop offset="100%" stop-color="#ffb300" />
+                </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="88" fill="#041536" stroke="url(#ringGrad1)" stroke-width="10" />
+            <circle cx="100" cy="100" r="66" fill="none" stroke="url(#ringGrad1)" stroke-width="3" opacity="0.8" />
+            <circle cx="100" cy="100" r="48" fill="none" stroke="#2563eb" stroke-width="2" opacity="0.7" />
+            <circle cx="100" cy="100" r="32" fill="none" stroke="url(#ringGrad1)" stroke-width="2.5" opacity="0.6" />
+        </svg>
+
+        <!-- Jalur Diagonal Berjalur Biru (Tengah) -->
+        <div class="absolute top-1/4 -right-20 w-80 h-32 stripe-pattern -rotate-45 opacity-70 border-t-2 border-b-2 border-[#ff1e9e]/40"></div>
+
+        <!-- Berlian / Segiempat Bergradien (Kiri Tengah) -->
+        <div class="hidden sm:block absolute top-1/2 -left-10 w-36 h-36 rotate-45 border-[6px] border-[#0e4280] flex items-center justify-center p-4 shadow-2xl">
+            <div class="w-full h-full bg-gradient-to-tr from-[#2563eb] via-[#ff1e9e] to-[#ffb300] opacity-85 shadow-lg"></div>
+        </div>
+
+        <!-- Lengkungan Arka Bawah Kiri -->
+        <svg class="absolute -bottom-16 -left-16 w-80 h-80 opacity-75" viewBox="0 0 200 200">
+            <defs>
+                <linearGradient id="arcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#2563eb" />
+                    <stop offset="50%" stop-color="#ff1e9e" />
+                    <stop offset="100%" stop-color="#ffb300" />
+                </linearGradient>
+            </defs>
+            <circle cx="40" cy="160" r="120" fill="none" stroke="url(#arcGrad)" stroke-width="3" />
+            <circle cx="40" cy="160" r="100" fill="none" stroke="url(#arcGrad)" stroke-width="3" opacity="0.8" />
+            <circle cx="40" cy="160" r="80" fill="none" stroke="url(#arcGrad)" stroke-width="3" opacity="0.6" />
+            <circle cx="40" cy="160" r="60" fill="none" stroke="url(#arcGrad)" stroke-width="2.5" opacity="0.4" />
+        </svg>
+
+        <!-- Bulatan Bawah Kanan -->
+        <svg class="absolute -bottom-24 -right-20 w-72 h-72 opacity-80" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="82" fill="#041536" stroke="#0c366b" stroke-width="14" />
+            <circle cx="100" cy="100" r="52" fill="none" stroke="url(#ringGrad1)" stroke-width="6" />
+        </svg>
+    </div>
+
+    <!-- ==========================================
+         KANDUNGAN UTAMA (Responsif & Mobile First)
+         ========================================== -->
+    <main class="relative z-10 w-full max-w-md mx-auto px-5 py-10 flex flex-col items-center">
+        
+        <!-- Header / Tajuk Sistem -->
+        <header class="text-center w-full mb-8">
+            <!-- Lencana Kecil -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#061c47]/80 border border-pink-500/30 shadow-lg mb-4">
+                <span class="w-2 h-2 rounded-full bg-[#ff1e9e] animate-pulse"></span>
+                <span class="text-[11px] font-semibold tracking-wider uppercase text-sky-200">Portal Rasmi Guru</span>
+            </div>
+
+            <!-- Tajuk Utama -->
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white drop-shadow-md">
+                SISTEM PELAPORAN
+                <span class="block mt-1 neon-gradient-text text-4xl sm:text-5xl">SKeJL</span>
+            </h1>
+            
+            <p class="mt-3 text-sm text-sky-200/80 max-w-xs mx-auto leading-relaxed">
+                Akses pantas dokumen pengurusan, pelaporan mingguan, dan bahan PLC secara berpusat.
+            </p>
+        </header>
+
+        <!-- Senarai Butang Fitur -->
+        <nav class="w-full space-y-3.5" aria-label="Menu Utama Sistem Pelaporan">
+
+            <!-- 1. BUKU PENGURUSAN -->
+            <button onclick="handlePendingLink('BUKU PENGURUSAN')" class="neon-border-card w-full p-4 rounded-2xl flex items-center justify-between text-left group">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2563eb] to-[#0a2f70] flex items-center justify-center shadow-lg border border-sky-400/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="book-open" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-base text-white group-hover:text-sky-200 transition-colors">BUKU PENGURUSAN</h2>
+                        <p class="text-xs text-sky-300/70">Rujukan takwim & pengurusan sekolah</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-sky-400/70 group-hover:text-pink-400 group-hover:translate-x-1 transition-all"></i>
+            </button>
+
+            <!-- 2. OPR (Pautan Aktif) -->
+            <a href="https://oprskejl.tiiny.site/" target="_blank" rel="noopener noreferrer" class="neon-border-card w-full p-4 rounded-2xl flex items-center justify-between text-left group">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#ff1e9e] to-[#7b2cff] flex items-center justify-center shadow-lg border border-pink-400/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="file-text" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-base text-white group-hover:text-pink-200 transition-colors">OPR</h2>
+                        <p class="text-xs text-sky-300/70">One Page Report program & aktiviti</p>
+                    </div>
+                </div>
+                <i data-lucide="external-link" class="w-5 h-5 text-pink-400/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+
+            <!-- 3. JADUAL TUGASAN MINGGUAN -->
+            <button onclick="handlePendingLink('JADUAL TUGASAN MINGGUAN')" class="neon-border-card w-full p-4 rounded-2xl flex items-center justify-between text-left group">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7b2cff] to-[#2563eb] flex items-center justify-center shadow-lg border border-purple-400/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="calendar-days" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-base text-white group-hover:text-purple-200 transition-colors">JADUAL TUGASAN MINGGUAN</h2>
+                        <p class="text-xs text-sky-300/70">Senarai guru bertugas mengikut minggu</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-sky-400/70 group-hover:text-pink-400 group-hover:translate-x-1 transition-all"></i>
+            </button>
+
+            <!-- 4. LAPORAN MINGGUAN (Pautan Aktif) -->
+            <a href="https://script.google.com/macros/s/AKfycbwint6PgxKC_r0DQl0lTCz8ady5gWINmdMOH_5L0M-5FO-8oQOQThhS_ufY3dTL79S2OA/exec" target="_blank" rel="noopener noreferrer" class="neon-border-card w-full p-4 rounded-2xl flex items-center justify-between text-left group">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#ffb300] to-[#ff1e9e] flex items-center justify-center shadow-lg border border-amber-300/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="clipboard-list" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-base text-white group-hover:text-amber-200 transition-colors">LAPORAN MINGGUAN</h2>
+                        <p class="text-xs text-sky-300/70">Isi laporan guru bertugas mingguan</p>
+                    </div>
+                </div>
+                <i data-lucide="external-link" class="w-5 h-5 text-amber-400/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+
+            <!-- 5. LAPORAN PLC -->
+            <button onclick="handlePendingLink('LAPORAN PLC')" class="neon-border-card w-full p-4 rounded-2xl flex items-center justify-between text-left group">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0284c7] to-[#7b2cff] flex items-center justify-center shadow-lg border border-sky-400/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="users" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-base text-white group-hover:text-sky-200 transition-colors">LAPORAN PLC</h2>
+                        <p class="text-xs text-sky-300/70">Komuniti Pembelajaran Profesional</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-sky-400/70 group-hover:text-pink-400 group-hover:translate-x-1 transition-all"></i>
+            </button>
+
+            <!-- 6. DRIVE LAPORAN PDF (Pautan Aktif) -->
+            <a href="https://drive.google.com/drive/folders/1GBQTCaUNRJiAxAkwSiBVvkADxd2VkHw1?usp=sharing" target="_blank" rel="noopener noreferrer" class="neon-border-card w-full p-4 rounded-2xl flex items-center justify-between text-left group">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2563eb] via-[#7b2cff] to-[#ff1e9e] flex items-center justify-center shadow-lg border border-indigo-400/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="folder-down" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-base text-white group-hover:text-pink-200 transition-colors">DRIVE LAPORAN PDF</h2>
+                        <p class="text-xs text-sky-300/70">Arkib simpanan laporan berformat PDF</p>
+                    </div>
+                </div>
+                <i data-lucide="external-link" class="w-5 h-5 text-sky-400/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+
+        </nav>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full text-center py-6 px-4 text-xs text-sky-300/60">
+        <p class="font-medium">&copy; 2027 SISTEM PELAPORAN SKeJL</p>
+        <p class="mt-1 opacity-75">Direka khas untuk akses mudah warga pendidik</p>
+    </footer>
+
+    <!-- Modal / Kotak Mesej untuk Pautan Belum Dikemaskini -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#020817]/80 backdrop-blur-sm px-4 transition-opacity">
+        <div class="w-full max-w-sm bg-[#061a40] border border-pink-500/40 rounded-2xl p-6 text-center shadow-[0_0_30px_rgba(255,30,158,0.2)] transform transition-all">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-tr from-[#ff1e9e] to-[#ffb300] flex items-center justify-center shadow-lg">
+                <i data-lucide="info" class="w-7 h-7 text-white"></i>
+            </div>
+            <h3 id="modalTitle" class="text-lg font-bold text-white mb-2">Pautan Belum Tersedia</h3>
+            <p class="text-sm text-sky-200/80 mb-6">
+                Pautan bagi bahagian ini sedang dikemaskini oleh pentadbir sistem. Sila semak semula nanti.
+            </p>
+            <button onclick="closeModal()" class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#2563eb] via-[#7b2cff] to-[#ff1e9e] hover:opacity-90 active:scale-95 transition-all shadow-lg">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mengaktifkan ikon Lucide
+        lucide.createIcons();
+
+        // Fungsi untuk memaparkan kotak mesej bagi pautan yang belum dimasukkan
+        function handlePendingLink(featureName) {
+            const modal = document.getElementById('infoModal');
+            const title = document.getElementById('modalTitle');
+            title.textContent = featureName;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Tutup modal jika pengguna klik di luar kotak
+        document.getElementById('infoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
